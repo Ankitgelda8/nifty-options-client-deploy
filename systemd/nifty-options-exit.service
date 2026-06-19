@@ -1,0 +1,17 @@
+[Unit]
+Description=Nifty Options Exit Order (15:25 IST)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User={{APP_USER}}
+Group={{APP_USER}}
+WorkingDirectory={{APP_DIR}}
+EnvironmentFile=/etc/default/nifty-options-order
+ExecStart={{APP_DIR}}/scripts/run_exit.sh
+StandardOutput=append:{{APP_DIR}}/logs/exit.log
+StandardError=append:{{APP_DIR}}/logs/exit.log
+
+[Install]
+WantedBy=multi-user.target

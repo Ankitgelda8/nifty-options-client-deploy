@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# Secrets and runtime data (never commit)
+config/
+cache/
+state/
+logs/
+*.log
+*.env
+systemd/client.env
+client_registry.yaml
+
+.DS_Store

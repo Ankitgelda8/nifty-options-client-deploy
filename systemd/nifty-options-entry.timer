@@ -1,0 +1,10 @@
+[Unit]
+Description=Nifty Options Entry Timer (09:15 IST Mon-Fri)
+
+[Timer]
+OnCalendar=Mon..Fri 09:15 Asia/Kolkata
+Persistent=true
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=Nifty Options Entry Order (09:15 IST)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User={{APP_USER}}
+Group={{APP_USER}}
+WorkingDirectory={{APP_DIR}}
+EnvironmentFile=/etc/default/nifty-options-order
+ExecStart={{APP_DIR}}/scripts/run_entry.sh
+StandardOutput=append:{{APP_DIR}}/logs/entry.log
+StandardError=append:{{APP_DIR}}/logs/entry.log
+
+[Install]
+WantedBy=multi-user.target
